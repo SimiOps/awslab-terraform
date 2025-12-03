@@ -1,7 +1,3 @@
-data "aws_eks_cluster_auth" "cluster" {
-  name = var.cluster_name
-}
-
 # Create namespace for ArgoCD
 resource "kubernetes_namespace" "argocd" {
   metadata {
@@ -14,7 +10,6 @@ resource "kubernetes_namespace" "argocd" {
     )
   }
 
-  depends_on = [data.aws_eks_cluster_auth.cluster]
 }
 
 # Read the default values.yaml file

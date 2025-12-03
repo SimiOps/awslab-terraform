@@ -80,9 +80,5 @@ module "argocd" {
     Environment = "lab"
     Terraform   = "true"
   }
-
-  depends_on = [
-    module.eks_cluster
-  ]
 }
 
